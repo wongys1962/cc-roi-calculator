@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CC Roll ROI Calculator</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#F8F9FA;--card:#FFFFFF;--border:#E2E4E8;--border-strong:#C8CBD2;
+    --text:#1A1C20;--text-muted:#6B7280;--text-hint:#9CA3AF;
+    --accent:#185FA5;--accent-bg:#EBF3FB;--accent-text:#0C447C;
+    --green:#3B6D11;--green-bg:#EAF3DE;--green-border:#639922;--green-text:#27500A;
+    --amber:#854F0B;--amber-bg:#FAEEDA;--amber-border:#BA7517;--amber-text:#633806;
+    --red:#A32D2D;--red-bg:#FCEBEB;--red-border:#E24B4A;--red-text:#791F1F;
+    --radius:10px;--radius-sm:6px;
+  }
+  @media(prefers-color-scheme:dark){:root{
+    --bg:#111318;--card:#1C1F27;--border:#2D3140;--border-strong:#3D4258;
+    --text:#E8EAF0;--text-muted:#9CA3AF;--text-hint:#6B7280;
+    --accent:#378ADD;--accent-bg:#0C1E33;--accent-text:#85B7EB;
+    --green:#639922;--green-bg:#17340A;--green-border:#3B6D11;--green-text:#C0DD97;
+    --amber:#BA7517;--amber-bg:#412402;--amber-border:#854F0B;--amber-text:#FAC775;
+    --red:#E24B4A;--red-bg:#501313;--red-border:#A32D2D;--red-text:#F7C1C1;
+  }}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:16px;font-size:15px;line-height:1.5}
+  h1{font-size:17px;font-weight:600;margin-bottom:2px}
+  .subtitle{font-size:12px;color:var(--text-muted);margin-bottom:16px}
+  .today-chip{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-size:12px;color:var(--text-muted);margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+  .card-title{font-size:13px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .field{display:flex;flex-direction:column;gap:4px}
+  .field label{font-size:13px;color:var(--text-muted);font-weight:500}
+  .field input{padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);font-size:15px;width:100%;outline:none;transition:border-color .15s}
+  .field input:focus{border-color:var(--accent)}
+  .field input::placeholder{color:var(--text-hint)}
+  .date-confirm{font-size:12px;color:var(--accent);min-height:15px;font-weight:500}
+  .date-confirm.err{color:var(--red)}
+  .note{font-size:12px;color:var(--text-muted);margin-bottom:10px;line-height:1.4}
+  .note strong{color:var(--text)}
+  .toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+  .toggle-label{font-size:14px;color:var(--text-muted);font-weight:500}
+  .toggle{position:relative;width:46px;height:26px;flex-shrink:0}
+  .toggle input{opacity:0;width:0;height:0;position:absolute}
+  .slider{position:absolute;inset:0;background:var(--border-strong);border-radius:13px;cursor:pointer;transition:.2s}
+  .slider:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+  input:checked+.slider{background:var(--green)}
+  input:checked+.slider:before{transform:translateX(20px)}
+  .toggle-val{font-size:13px;color:var(--text-muted);min-width:22px;text-align:right}
+  .derived-bar{background:var(--accent-bg);border-radius:var(--radius-sm);padding:10px 12px;font-size:13px;color:var(--accent-text);display:flex;flex-direction:column;gap:4px;margin-top:8px}
+  .derived-bar strong{font-weight:600}
+  .derived-bar .highlight{font-size:12px;color:var(--accent-text);font-weight:500;margin-top:2px}
+  .calc-btn{width:100%;padding:13px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-size:15px;font-weight:600;cursor:pointer;margin-top:4px;letter-spacing:.01em}
+  .calc-btn:active{opacity:.85}
+  .section-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .section-head .dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+  .section-head span{font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em}
+  .metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .metric{background:var(--bg);border-radius:var(--radius-sm);padding:10px 12px}
+  .metric.blue{border-left:3px solid var(--accent)}
+  .metric.green{border-left:3px solid var(--green)}
+  .mlabel{font-size:11px;color:var(--text-muted);margin-bottom:2px}
+  .mval{font-size:18px;font-weight:600;color:var(--text)}
+  .msub{font-size:11px;color:var(--text-hint);margin-top:1px}
+  .verdict{border-radius:var(--radius);padding:12px 14px;border:1.5px solid;margin-bottom:10px}
+  .verdict.green{background:var(--green-bg);border-color:var(--green-border);color:var(--green-text)}
+  .verdict.amber{background:var(--amber-bg);border-color:var(--amber-border);color:var(--amber-text)}
+  .verdict.red{background:var(--red-bg);border-color:var(--red-border);color:var(--red-text)}
+  .verdict-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;opacity:.7}
+  .verdict-title{font-size:14px;font-weight:600;margin-bottom:3px}
+  .verdict-body{font-size:13px;opacity:.85;line-height:1.4}
+  .ref-table{width:100%;border-collapse:collapse;font-size:13px}
+  .ref-table th{text-align:left;font-size:11px;font-weight:600;color:var(--text-muted);padding:5px 8px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.03em}
+  .ref-table td{padding:8px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle}
+  .ref-table tr:last-child td{border-bottom:none}
+  .badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px}
+  .badge.g{background:var(--green-bg);color:var(--green)}
+  .badge.a{background:var(--amber-bg);color:var(--amber)}
+  .badge.r{background:var(--red-bg);color:var(--red)}
+  .divider{border:none;border-top:1px solid var(--border);margin:14px 0}
+  #results{display:none}
+  .warn{color:var(--red);font-size:12px;margin-top:4px;display:none}
+</style>
+</head>
+<body>
+
+<h1>CC Roll ROI Calculator</h1>
+<p class="subtitle">Evaluates net return on the days extended, split by scenario</p>
+<div class="today-chip">📅 <span id="today-label"></span></div>
+
+<div class="card">
+  <div class="card-title">Strike & premium</div>
+  <div class="grid2">
+    <div class="field">
+      <label>Current strike ($)</label>
+      <input type="number" id="oldStrike" value="215" min="0" step="0.5" inputmode="decimal">
+    </div>
+    <div class="field">
+      <label>New strike ($)</label>
+      <input type="number" id="newStrike" value="235" min="0" step="0.5" inputmode="decimal">
+    </div>
+    <div class="field">
+      <label>Net premium ($)</label>
+      <input type="number" id="premium" value="320" min="0" step="1" inputmode="decimal">
+    </div>
+    <div class="field">
+      <label>Hurdle rate (%/mo)</label>
+      <input type="number" id="hurdle" value="1.5" min="0" step="0.1" inputmode="decimal">
+    </div>
+  </div>
+  <div class="toggle-row">
+    <span class="toggle-label">Stock ITM on new strike?</span>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span class="toggle-val" id="itm-label">No</span>
+      <label class="toggle"><input type="checkbox" id="itm"><span class="slider"></span></label>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">DTE — days to expiry</div>
+  <p class="note">ROI is based on <strong>days extended</strong> (new DTE − current DTE) — the net new time capital is committed.</p>
+  <div class="grid2">
+    <div class="field">
+      <label>Current option DTE</label>
+      <input type="number" id="dteOld" placeholder="e.g. 14" min="0" max="730" step="1" inputmode="numeric">
+      <div class="date-confirm" id="confirm-old"></div>
+    </div>
+    <div class="field">
+      <label>New option DTE</label>
+      <input type="number" id="dteNew" placeholder="e.g. 90" min="1" max="730" step="1" inputmode="numeric">
+      <div class="date-confirm" id="confirm-new"></div>
+      <div class="warn" id="warn-dte">New DTE must exceed current DTE.</div>
+    </div>
+  </div>
+  <div id="derived-bar" style="display:none" class="derived-bar">
+    <div>Days extended: <strong id="ext-days">—</strong> &nbsp;|&nbsp; Extension: <strong id="ext-months">—</strong> mo</div>
+    <div class="highlight">↑ This is the denominator for your ROI calculation</div>
+  </div>
+</div>
+
+<button class="calc-btn" onclick="calculate()">Calculate roll ROI</button>
+
+<div id="results" style="margin-top:14px">
+
+  <div class="card">
+    <div class="card-title">Capital & inputs</div>
+    <div class="metric-grid">
+      <div class="metric">
+        <div class="mlabel">Capital committed</div>
+        <div class="mval" id="r-capital">—</div>
+        <div class="msub">new strike × 100</div>
+      </div>
+      <div class="metric">
+        <div class="mlabel">Premium collected</div>
+        <div class="mval" id="r-premium">—</div>
+        <div class="msub">net on roll</div>
+      </div>
+      <div class="metric" style="grid-column:1/-1">
+        <div class="mlabel">Capital gain (strike increase × 100)</div>
+        <div class="mval" id="r-capgain">—</div>
+        <div class="msub" id="r-capgain-sub">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-head"><div class="dot" style="background:var(--accent)"></div><span>Scenario A — premium only (not assigned)</span></div>
+    <div class="metric-grid">
+      <div class="metric blue">
+        <div class="mlabel">Total return</div>
+        <div class="mval" id="a-ret">—</div>
+      </div>
+      <div class="metric blue">
+        <div class="mlabel">Monthly ROI</div>
+        <div class="mval" id="a-mroi">—</div>
+        <div class="msub" id="a-mroi-sub">—</div>
+      </div>
+      <div class="metric blue">
+        <div class="mlabel">Annualised ROI</div>
+        <div class="mval" id="a-aroi">—</div>
+        <div class="msub">compound monthly</div>
+      </div>
+      <div class="metric blue">
+        <div class="mlabel">vs hurdle</div>
+        <div class="mval" id="a-hurdle">—</div>
+        <div class="msub" id="a-hurdle-sub">—</div>
+      </div>
+    </div>
+    <div id="verdict-a" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card" id="card-b">
+    <div class="section-head"><div class="dot" style="background:var(--green)"></div><span>Scenario B — premium + capital gain (assigned)</span></div>
+    <div class="metric-grid" id="metrics-b-grid">
+      <div class="metric green">
+        <div class="mlabel">Total return</div>
+        <div class="mval" id="b-ret">—</div>
+      </div>
+      <div class="metric green">
+        <div class="mlabel">Monthly ROI</div>
+        <div class="mval" id="b-mroi">—</div>
+        <div class="msub" id="b-mroi-sub">—</div>
+      </div>
+      <div class="metric green">
+        <div class="mlabel">Annualised ROI</div>
+        <div class="mval" id="b-aroi">—</div>
+        <div class="msub">compound monthly</div>
+      </div>
+      <div class="metric green">
+        <div class="mlabel">vs hurdle</div>
+        <div class="mval" id="b-hurdle">—</div>
+        <div class="msub" id="b-hurdle-sub">—</div>
+      </div>
+    </div>
+    <div id="verdict-b" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Reference thresholds</div>
+    <table class="ref-table">
+      <thead><tr><th>Monthly ROI</th><th>Rating</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>&gt; 2%</td><td><span class="badge g">Excellent</span></td><td>Roll</td></tr>
+        <tr><td>1.5 – 2%</td><td><span class="badge g">Good</span></td><td>Roll</td></tr>
+        <tr><td>0.8 – 1.5%</td><td><span class="badge a">Marginal</span></td><td>Evaluate</td></tr>
+        <tr><td>&lt; 0.8%</td><td><span class="badge r">Poor</span></td><td>Accept assignment</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+const today = new Date();
+today.setHours(0,0,0,0);
+function addDays(d,n){const r=new Date(d);r.setDate(r.getDate()+n);return r;}
+function fmtDate(d){return d.toLocaleDateString('en-MY',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});}
+function fmtD(n){return '$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtP(n){return n.toFixed(2)+'%';}
+
+document.getElementById('today-label').textContent = fmtDate(today);
+
+function updateDerived(){
+  const nv = parseInt(document.getElementById('dteNew').value);
+  const ov = parseInt(document.getElementById('dteOld').value);
+  const hasN = document.getElementById('dteNew').value !== '';
+  const hasO = document.getElementById('dteOld').value !== '';
+  const cnNew = document.getElementById('confirm-new');
+  const cnOld = document.getElementById('confirm-old');
+
+  cnNew.className = 'date-confirm';
+  cnNew.textContent = (hasN && nv > 0) ? '→ ' + fmtDate(addDays(today, nv)) : '';
+  cnOld.className = 'date-confirm';
+  cnOld.textContent = (hasO && ov >= 0) ? '→ ' + fmtDate(addDays(today, ov)) : '';
+
+  const warn = document.getElementById('warn-dte');
+  const bar = document.getElementById('derived-bar');
+  if(hasN && hasO && nv > 0 && ov >= 0){
+    const ext = nv - ov;
+    if(ext <= 0){warn.style.display='block';bar.style.display='none';}
+    else{
+      warn.style.display='none';
+      document.getElementById('ext-days').textContent = ext;
+      document.getElementById('ext-months').textContent = (ext/30.44).toFixed(2);
+      bar.style.display='flex';
+    }
+  } else {warn.style.display='none';bar.style.display='none';}
+}
+
+document.getElementById('dteNew').addEventListener('input', updateDerived);
+document.getElementById('dteOld').addEventListener('input', updateDerived);
+document.getElementById('itm').addEventListener('change',function(){
+  document.getElementById('itm-label').textContent = this.checked?'Yes':'No';
+});
+
+function verdictHTML(roi, hurdle, label){
+  let tier, color, body;
+  if(roi >= 2){tier='Excellent';color='green';body='Roll — strong income relative to capital committed.';}
+  else if(roi >= 1.5){tier='Good';color='green';body='Roll — return meets typical targets.';}
+  else if(roi >= 0.8 && roi >= hurdle){tier='Marginal';color='amber';body='Exceeds hurdle but capital may be too cheap. Evaluate alternatives.';}
+  else if(roi >= 0.8){tier='Below hurdle';color='amber';body=`ROI of ${fmtP(roi)} falls short of your ${fmtP(hurdle)} hurdle. Re-strike or accept assignment.`;}
+  else{tier='Poor';color='red';body='Stop rolling — accept assignment. Premium does not justify the capital tie-up.';}
+  return `<div class="verdict ${color}"><div class="verdict-label">${label}</div><div class="verdict-title">${tier} — ${fmtP(roi)}/mo · ${fmtP((Math.pow(1+roi/100,12)-1)*100)} ann.</div><div class="verdict-body">${body}</div></div>`;
+}
+
+function calculate(){
+  const dteNew = parseInt(document.getElementById('dteNew').value);
+  const dteOld = parseInt(document.getElementById('dteOld').value);
+  const hasO = document.getElementById('dteOld').value !== '';
+  const hasN = document.getElementById('dteNew').value !== '';
+  const cnNew = document.getElementById('confirm-new');
+  const cnOld = document.getElementById('confirm-old');
+
+  let ok = true;
+  if(!hasN || !(dteNew > 0)){cnNew.className='date-confirm err';cnNew.textContent='⚠ Enter new option DTE.';ok=false;}
+  if(!hasO || !(dteOld >= 0)){cnOld.className='date-confirm err';cnOld.textContent='⚠ Enter current option DTE.';ok=false;}
+  if(!ok) return;
+  const ext = dteNew - dteOld;
+  if(ext <= 0){document.getElementById('warn-dte').style.display='block';return;}
+
+  cnNew.className='date-confirm'; cnOld.className='date-confirm';
+
+  const extMonths = ext / 30.44;
+  const oldStrike = parseFloat(document.getElementById('oldStrike').value)||0;
+  const newStrike = parseFloat(document.getElementById('newStrike').value)||0;
+  const premium   = parseFloat(document.getElementById('premium').value)||0;
+  const hurdle    = parseFloat(document.getElementById('hurdle').value)||0;
+  const itm       = document.getElementById('itm').checked;
+
+  const capital  = newStrike * 100;
+  const capGain  = itm && (newStrike - oldStrike) > 0 ? (newStrike - oldStrike) * 100 : 0;
+
+  const roiA = (premium / capital / extMonths) * 100;
+  const roiB = ((premium + capGain) / capital / extMonths) * 100;
+  const annA = (Math.pow(1+roiA/100,12)-1)*100;
+  const annB = (Math.pow(1+roiB/100,12)-1)*100;
+
+  document.getElementById('r-capital').textContent = fmtD(capital);
+  document.getElementById('r-premium').textContent = fmtD(premium);
+  document.getElementById('r-capgain').textContent = capGain > 0 ? fmtD(capGain) : (itm ? '—' : 'n/a (OTM)');
+  document.getElementById('r-capgain-sub').textContent = itm && capGain > 0 ? 'strike increase × 100' : 'stock is OTM on new strike';
+
+  const sub = ext + ' days extended → ' + extMonths.toFixed(2) + ' mo';
+
+  document.getElementById('a-ret').textContent = fmtD(premium);
+  document.getElementById('a-mroi').textContent = fmtP(roiA);
+  document.getElementById('a-mroi-sub').textContent = sub;
+  document.getElementById('a-aroi').textContent = fmtP(annA);
+  document.getElementById('a-hurdle').textContent = (roiA>=hurdle?'✓ ':'✗ ') + fmtP(hurdle);
+  document.getElementById('a-hurdle-sub').textContent = roiA>=hurdle?'meets target':'below target';
+  document.getElementById('verdict-a').innerHTML = verdictHTML(roiA, hurdle, 'Scenario A — premium only');
+
+  if(itm){
+    document.getElementById('card-b').style.display='block';
+    document.getElementById('b-ret').textContent = fmtD(premium+capGain);
+    document.getElementById('b-mroi').textContent = fmtP(roiB);
+    document.getElementById('b-mroi-sub').textContent = sub;
+    document.getElementById('b-aroi').textContent = fmtP(annB);
+    document.getElementById('b-hurdle').textContent = (roiB>=hurdle?'✓ ':'✗ ') + fmtP(hurdle);
+    document.getElementById('b-hurdle-sub').textContent = roiB>=hurdle?'meets target':'below target';
+    document.getElementById('verdict-b').innerHTML = verdictHTML(roiB, hurdle, 'Scenario B — with capital gain');
+  } else {
+    document.getElementById('card-b').style.display='block';
+    document.getElementById('verdict-b').innerHTML = '<div class="verdict amber"><div class="verdict-label">Scenario B — with capital gain</div><div class="verdict-title">Not applicable</div><div class="verdict-body">Stock is OTM on new strike — toggle ITM if stock is above the new strike price.</div></div>';
+    document.getElementById('metrics-b-grid').style.display='none';
+  }
+  document.getElementById('metrics-b-grid').style.display='grid';
+
+  document.getElementById('results').style.display='block';
+  document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
