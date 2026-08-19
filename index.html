@@ -13,6 +13,7 @@
     --green:#3B6D11;--green-bg:#EAF3DE;--green-border:#639922;--green-text:#27500A;
     --amber:#854F0B;--amber-bg:#FAEEDA;--amber-border:#BA7517;--amber-text:#633806;
     --red:#A32D2D;--red-bg:#FCEBEB;--red-border:#E24B4A;--red-text:#791F1F;
+    --purple:#534AB7;--purple-bg:#EEEDFE;--purple-border:#7F77DD;--purple-text:#26215C;
     --radius:10px;--radius-sm:6px;
   }
   @media(prefers-color-scheme:dark){:root{
@@ -22,6 +23,7 @@
     --green:#639922;--green-bg:#17340A;--green-border:#3B6D11;--green-text:#C0DD97;
     --amber:#BA7517;--amber-bg:#412402;--amber-border:#854F0B;--amber-text:#FAC775;
     --red:#E24B4A;--red-bg:#501313;--red-border:#A32D2D;--red-text:#F7C1C1;
+    --purple:#7F77DD;--purple-bg:#26215C;--purple-border:#534AB7;--purple-text:#CECBF6;
   }}
   body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:16px;font-size:15px;line-height:1.5}
   h1{font-size:17px;font-weight:600;margin-bottom:2px}
@@ -37,7 +39,7 @@
   .field input::placeholder{color:var(--text-hint)}
   .date-confirm{font-size:12px;color:var(--accent);min-height:15px;font-weight:500}
   .date-confirm.err{color:var(--red)}
-  .note{font-size:12px;color:var(--text-muted);margin-bottom:10px;line-height:1.4}
+  .note{font-size:12px;color:var(--text-muted);line-height:1.4}
   .note strong{color:var(--text)}
   .toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
   .toggle-label{font-size:14px;color:var(--text-muted);font-weight:500}
@@ -48,10 +50,13 @@
   input:checked+.slider{background:var(--green)}
   input:checked+.slider:before{transform:translateX(20px)}
   .toggle-val{font-size:13px;color:var(--text-muted);min-width:22px;text-align:right}
+  .mode-chip{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;margin-top:8px;border:1px solid}
+  .mode-chip.out{background:var(--green-bg);border-color:var(--green-border);color:var(--green-text)}
+  .mode-chip.same{background:var(--amber-bg);border-color:var(--amber-border);color:var(--amber-text)}
+  .mode-chip.in{background:var(--purple-bg);border-color:var(--purple-border);color:var(--purple-text)}
   .derived-bar{background:var(--accent-bg);border-radius:var(--radius-sm);padding:10px 12px;font-size:13px;color:var(--accent-text);display:flex;flex-direction:column;gap:4px;margin-top:8px}
   .derived-bar strong{font-weight:600}
-  .derived-bar .highlight{font-size:12px;color:var(--accent-text);font-weight:500;margin-top:2px}
-  .calc-btn{width:100%;padding:13px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-size:15px;font-weight:600;cursor:pointer;margin-top:4px;letter-spacing:.01em}
+  .calc-btn{width:100%;padding:13px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-size:15px;font-weight:600;cursor:pointer;margin-top:4px}
   .calc-btn:active{opacity:.85}
   .section-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
   .section-head .dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
@@ -60,16 +65,21 @@
   .metric{background:var(--bg);border-radius:var(--radius-sm);padding:10px 12px}
   .metric.blue{border-left:3px solid var(--accent)}
   .metric.green{border-left:3px solid var(--green)}
+  .metric.purple{border-left:3px solid var(--purple)}
   .mlabel{font-size:11px;color:var(--text-muted);margin-bottom:2px}
   .mval{font-size:18px;font-weight:600;color:var(--text)}
   .msub{font-size:11px;color:var(--text-hint);margin-top:1px}
-  .verdict{border-radius:var(--radius);padding:12px 14px;border:1.5px solid;margin-bottom:10px}
+  .verdict{border-radius:var(--radius);padding:12px 14px;border:1.5px solid;margin-bottom:8px}
   .verdict.green{background:var(--green-bg);border-color:var(--green-border);color:var(--green-text)}
   .verdict.amber{background:var(--amber-bg);border-color:var(--amber-border);color:var(--amber-text)}
   .verdict.red{background:var(--red-bg);border-color:var(--red-border);color:var(--red-text)}
+  .verdict.purple{background:var(--purple-bg);border-color:var(--purple-border);color:var(--purple-text)}
   .verdict-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;opacity:.7}
   .verdict-title{font-size:14px;font-weight:600;margin-bottom:3px}
   .verdict-body{font-size:13px;opacity:.85;line-height:1.4}
+  .info-box{border-radius:var(--radius-sm);padding:10px 12px;font-size:12px;line-height:1.5;margin-top:8px;border:1px solid}
+  .info-box.amber{background:var(--amber-bg);border-color:var(--amber-border);color:var(--amber-text)}
+  .info-box.purple{background:var(--purple-bg);border-color:var(--purple-border);color:var(--purple-text)}
   .ref-table{width:100%;border-collapse:collapse;font-size:13px}
   .ref-table th{text-align:left;font-size:11px;font-weight:600;color:var(--text-muted);padding:5px 8px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.03em}
   .ref-table td{padding:8px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle}
@@ -80,13 +90,12 @@
   .badge.r{background:var(--red-bg);color:var(--red)}
   .divider{border:none;border-top:1px solid var(--border);margin:14px 0}
   #results{display:none}
-  .warn{color:var(--red);font-size:12px;margin-top:4px;display:none}
 </style>
 </head>
 <body>
 
 <h1>CC Roll ROI Calculator</h1>
-<p class="subtitle">Evaluates net return on the days extended, split by scenario</p>
+<p class="subtitle">Handles roll out, roll same, and roll in scenarios</p>
 <div class="today-chip">📅 <span id="today-label"></span></div>
 
 <div class="card">
@@ -120,7 +129,6 @@
 
 <div class="card">
   <div class="card-title">DTE — days to expiry</div>
-  <p class="note">ROI is based on <strong>days extended</strong> (new DTE − current DTE) — the net new time capital is committed.</p>
   <div class="grid2">
     <div class="field">
       <label>Current option DTE</label>
@@ -131,12 +139,11 @@
       <label>New option DTE</label>
       <input type="number" id="dteNew" placeholder="e.g. 90" min="1" max="730" step="1" inputmode="numeric">
       <div class="date-confirm" id="confirm-new"></div>
-      <div class="warn" id="warn-dte">New DTE must exceed current DTE.</div>
     </div>
   </div>
   <div id="derived-bar" style="display:none" class="derived-bar">
-    <div>Days extended: <strong id="ext-days">—</strong> &nbsp;|&nbsp; Extension: <strong id="ext-months">—</strong> mo</div>
-    <div class="highlight">↑ This is the denominator for your ROI calculation</div>
+    <div id="derived-text"></div>
+    <div id="mode-chip-wrap"></div>
   </div>
 </div>
 
@@ -158,18 +165,19 @@
         <div class="msub">net on roll</div>
       </div>
       <div class="metric" style="grid-column:1/-1">
-        <div class="mlabel">Capital gain (strike increase × 100)</div>
+        <div class="mlabel" id="r-capgain-label">Capital gain</div>
         <div class="mval" id="r-capgain">—</div>
         <div class="msub" id="r-capgain-sub">—</div>
       </div>
     </div>
+    <div id="roll-mode-note" style="margin-top:10px"></div>
   </div>
 
   <div class="card">
-    <div class="section-head"><div class="dot" style="background:var(--accent)"></div><span>Scenario A — premium only (not assigned)</span></div>
+    <div class="section-head"><div class="dot" style="background:var(--accent)"></div><span id="scen-a-title">Scenario A — premium only (not assigned)</span></div>
     <div class="metric-grid">
       <div class="metric blue">
-        <div class="mlabel">Total return</div>
+        <div class="mlabel">Return</div>
         <div class="mval" id="a-ret">—</div>
       </div>
       <div class="metric blue">
@@ -178,7 +186,7 @@
         <div class="msub" id="a-mroi-sub">—</div>
       </div>
       <div class="metric blue">
-        <div class="mlabel">Annualised ROI</div>
+        <div class="mlabel">Annualised</div>
         <div class="mval" id="a-aroi">—</div>
         <div class="msub">compound monthly</div>
       </div>
@@ -189,13 +197,14 @@
       </div>
     </div>
     <div id="verdict-a" style="margin-top:10px"></div>
+    <div id="incremental-note-a"></div>
   </div>
 
   <div class="card" id="card-b">
-    <div class="section-head"><div class="dot" style="background:var(--green)"></div><span>Scenario B — premium + capital gain (assigned)</span></div>
+    <div class="section-head"><div class="dot" style="background:var(--green)"></div><span id="scen-b-title">Scenario B — premium + capital gain (assigned)</span></div>
     <div class="metric-grid" id="metrics-b-grid">
       <div class="metric green">
-        <div class="mlabel">Total return</div>
+        <div class="mlabel">Return</div>
         <div class="mval" id="b-ret">—</div>
       </div>
       <div class="metric green">
@@ -204,7 +213,7 @@
         <div class="msub" id="b-mroi-sub">—</div>
       </div>
       <div class="metric green">
-        <div class="mlabel">Annualised ROI</div>
+        <div class="mlabel">Annualised</div>
         <div class="mval" id="b-aroi">—</div>
         <div class="msub">compound monthly</div>
       </div>
@@ -215,6 +224,7 @@
       </div>
     </div>
     <div id="verdict-b" style="margin-top:10px"></div>
+    <div id="incremental-note-b"></div>
   </div>
 
   <div class="card">
@@ -242,6 +252,12 @@ function fmtP(n){return n.toFixed(2)+'%';}
 
 document.getElementById('today-label').textContent = fmtDate(today);
 
+function getRollMode(dteNew, dteOld){
+  if(dteNew > dteOld) return 'out';
+  if(dteNew === dteOld) return 'same';
+  return 'in';
+}
+
 function updateDerived(){
   const nv = parseInt(document.getElementById('dteNew').value);
   const ov = parseInt(document.getElementById('dteOld').value);
@@ -255,18 +271,27 @@ function updateDerived(){
   cnOld.className = 'date-confirm';
   cnOld.textContent = (hasO && ov >= 0) ? '→ ' + fmtDate(addDays(today, ov)) : '';
 
-  const warn = document.getElementById('warn-dte');
   const bar = document.getElementById('derived-bar');
   if(hasN && hasO && nv > 0 && ov >= 0){
-    const ext = nv - ov;
-    if(ext <= 0){warn.style.display='block';bar.style.display='none';}
-    else{
-      warn.style.display='none';
-      document.getElementById('ext-days').textContent = ext;
-      document.getElementById('ext-months').textContent = (ext/30.44).toFixed(2);
-      bar.style.display='flex';
+    const mode = getRollMode(nv, ov);
+    let txt, chipClass, chipTxt;
+    if(mode === 'out'){
+      const ext = nv - ov;
+      txt = `Days extended: <strong>${ext}</strong> &nbsp;|&nbsp; <strong>${(ext/30.44).toFixed(2)} mo</strong> — ROI basis`;
+      chipClass='out'; chipTxt='Roll out ↗ (longer DTE)';
+    } else if(mode === 'same'){
+      txt = `Same expiry — ROI basis: <strong>new DTE = ${nv} days</strong> (${(nv/30.44).toFixed(2)} mo)`;
+      chipClass='same'; chipTxt='Roll same ↔ (strike change only)';
+    } else {
+      txt = `Rolling in — ROI basis: <strong>new DTE = ${nv} days</strong> (${(nv/30.44).toFixed(2)} mo)`;
+      chipClass='in'; chipTxt='Roll in ↙ (shorter DTE)';
     }
-  } else {warn.style.display='none';bar.style.display='none';}
+    document.getElementById('derived-text').innerHTML = txt;
+    document.getElementById('mode-chip-wrap').innerHTML = `<span class="mode-chip ${chipClass}">${chipTxt}</span>`;
+    bar.style.display='flex';
+  } else {
+    bar.style.display='none';
+  }
 }
 
 document.getElementById('dteNew').addEventListener('input', updateDerived);
@@ -275,14 +300,41 @@ document.getElementById('itm').addEventListener('change',function(){
   document.getElementById('itm-label').textContent = this.checked?'Yes':'No';
 });
 
-function verdictHTML(roi, hurdle, label){
+function verdictHTML(roi, hurdle, label, color_override){
   let tier, color, body;
-  if(roi >= 2){tier='Excellent';color='green';body='Roll — strong income relative to capital committed.';}
-  else if(roi >= 1.5){tier='Good';color='green';body='Roll — return meets typical targets.';}
+  if(roi >= 2){tier='Excellent';color='green';body='Roll — strong incremental income on capital committed.';}
+  else if(roi >= 1.5){tier='Good';color='green';body='Roll — meets typical return targets.';}
   else if(roi >= 0.8 && roi >= hurdle){tier='Marginal';color='amber';body='Exceeds hurdle but capital may be too cheap. Evaluate alternatives.';}
   else if(roi >= 0.8){tier='Below hurdle';color='amber';body=`ROI of ${fmtP(roi)} falls short of your ${fmtP(hurdle)} hurdle. Re-strike or accept assignment.`;}
-  else{tier='Poor';color='red';body='Stop rolling — accept assignment. Premium does not justify the capital tie-up.';}
+  else{tier='Poor';color='red';body='Stop rolling — accept assignment. Premium does not justify capital tie-up.';}
+  if(color_override) color = color_override;
   return `<div class="verdict ${color}"><div class="verdict-label">${label}</div><div class="verdict-title">${tier} — ${fmtP(roi)}/mo · ${fmtP((Math.pow(1+roi/100,12)-1)*100)} ann.</div><div class="verdict-body">${body}</div></div>`;
+}
+
+function incrementalNote(roi, dteNew, color){
+  return `<div class="info-box ${color}">
+    <strong>Incremental ROI:</strong> this roll adds <strong>${fmtP(roi)}/mo</strong> for the next <strong>${dteNew} days</strong>.
+    Add this to your prior position ROI to get your total position return.
+    Example: if prior legs averaged 1.5%/mo, your blended rate for this period is approximately ${fmtP(1.5 + roi)}/mo.
+  </div>`;
+}
+
+function capGainNote(oldStrike, newStrike, mode){
+  if(mode !== 'in') return '';
+  const diff = newStrike - oldStrike;
+  if(diff < 0){
+    return `<div class="info-box purple">
+      <strong>⚠ Strike rolled down by $${Math.abs(diff)}/share ($${Math.abs(diff*100)}/contract).</strong>
+      If assigned at new strike $${newStrike}, you collect $${Math.abs(diff*100)} less per contract than at old strike $${oldStrike}.
+      Ensure the premium collected more than compensates for this reduced assignment value.
+    </div>`;
+  } else if(diff > 0){
+    return `<div class="info-box amber">
+      Strike rolled up by $${diff}/share ($${diff*100}/contract) on a shorter DTE.
+      If assigned, you capture $${diff*100}/contract more than before — a positive outcome.
+    </div>`;
+  }
+  return '';
 }
 
 function calculate(){
@@ -297,58 +349,117 @@ function calculate(){
   if(!hasN || !(dteNew > 0)){cnNew.className='date-confirm err';cnNew.textContent='⚠ Enter new option DTE.';ok=false;}
   if(!hasO || !(dteOld >= 0)){cnOld.className='date-confirm err';cnOld.textContent='⚠ Enter current option DTE.';ok=false;}
   if(!ok) return;
-  const ext = dteNew - dteOld;
-  if(ext <= 0){document.getElementById('warn-dte').style.display='block';return;}
 
   cnNew.className='date-confirm'; cnOld.className='date-confirm';
 
-  const extMonths = ext / 30.44;
+  const mode = getRollMode(dteNew, dteOld);
   const oldStrike = parseFloat(document.getElementById('oldStrike').value)||0;
   const newStrike = parseFloat(document.getElementById('newStrike').value)||0;
   const premium   = parseFloat(document.getElementById('premium').value)||0;
   const hurdle    = parseFloat(document.getElementById('hurdle').value)||0;
   const itm       = document.getElementById('itm').checked;
 
-  const capital  = newStrike * 100;
-  const capGain  = itm && (newStrike - oldStrike) > 0 ? (newStrike - oldStrike) * 100 : 0;
+  const capital   = newStrike * 100;
+  const strikeUp  = (newStrike - oldStrike) > 0;
+  const capGain   = itm && strikeUp ? (newStrike - oldStrike) * 100 : 0;
 
-  const roiA = (premium / capital / extMonths) * 100;
-  const roiB = ((premium + capGain) / capital / extMonths) * 100;
+  // Denominator selection per mode
+  let denomDays, denomLabel, isIncremental;
+  if(mode === 'out'){
+    denomDays = dteNew - dteOld;
+    denomLabel = `${denomDays} days extended → ${(denomDays/30.44).toFixed(2)} mo`;
+    isIncremental = false;
+  } else {
+    // same or in — use new DTE; report as incremental
+    denomDays = dteNew;
+    denomLabel = `${dteNew} DTE → ${(dteNew/30.44).toFixed(2)} mo (incremental)`;
+    isIncremental = true;
+  }
+
+  const denomMonths = denomDays / 30.44;
+  const roiA = (premium / capital / denomMonths) * 100;
+  const roiB = ((premium + capGain) / capital / denomMonths) * 100;
   const annA = (Math.pow(1+roiA/100,12)-1)*100;
   const annB = (Math.pow(1+roiB/100,12)-1)*100;
 
+  // Mode note at top
+  const modeNotes = {
+    out: '',
+    same: `<div class="info-box amber">
+      <strong>Same expiry roll</strong> — strike changed, no additional time committed.
+      ROI is computed on the remaining ${dteNew} days and represents the <strong>incremental return</strong> added on top of what you already earned on this position.
+    </div>`,
+    in: `<div class="info-box purple">
+      <strong>Roll in</strong> — new expiry is ${dteOld - dteNew} days <em>shorter</em> than current.
+      ROI is computed on the new ${dteNew}-day holding period and represents the <strong>incremental return</strong> for the remaining time.
+      ${capGainNote(oldStrike, newStrike, mode)}
+    </div>`
+  };
+
+  // Update scenario titles
+  const scenLabel = isIncremental ? 'incremental' : 'this roll';
+  document.getElementById('scen-a-title').textContent = `Scenario A — premium only (not assigned)`;
+  document.getElementById('scen-b-title').textContent = `Scenario B — premium + capital gain (assigned)`;
+
   document.getElementById('r-capital').textContent = fmtD(capital);
   document.getElementById('r-premium').textContent = fmtD(premium);
-  document.getElementById('r-capgain').textContent = capGain > 0 ? fmtD(capGain) : (itm ? '—' : 'n/a (OTM)');
-  document.getElementById('r-capgain-sub').textContent = itm && capGain > 0 ? 'strike increase × 100' : 'stock is OTM on new strike';
+  document.getElementById('roll-mode-note').innerHTML = modeNotes[mode];
 
-  const sub = ext + ' days extended → ' + extMonths.toFixed(2) + ' mo';
+  // Capital gain row
+  if(mode === 'in' && !strikeUp){
+    document.getElementById('r-capgain-label').textContent = 'Assignment value change';
+    document.getElementById('r-capgain').textContent = `−${fmtD((oldStrike - newStrike)*100)}`;
+    document.getElementById('r-capgain-sub').textContent = `Strike down $${oldStrike-newStrike}/share — less if assigned`;
+  } else {
+    document.getElementById('r-capgain-label').textContent = 'Capital gain (strike increase × 100)';
+    document.getElementById('r-capgain').textContent = capGain > 0 ? fmtD(capGain) : (itm ? '—' : 'n/a (OTM)');
+    document.getElementById('r-capgain-sub').textContent = itm && capGain > 0 ? 'strike increase × 100' : 'stock is OTM on new strike';
+  }
 
+  // Scenario A
   document.getElementById('a-ret').textContent = fmtD(premium);
   document.getElementById('a-mroi').textContent = fmtP(roiA);
-  document.getElementById('a-mroi-sub').textContent = sub;
+  document.getElementById('a-mroi-sub').textContent = denomLabel;
   document.getElementById('a-aroi').textContent = fmtP(annA);
   document.getElementById('a-hurdle').textContent = (roiA>=hurdle?'✓ ':'✗ ') + fmtP(hurdle);
   document.getElementById('a-hurdle-sub').textContent = roiA>=hurdle?'meets target':'below target';
   document.getElementById('verdict-a').innerHTML = verdictHTML(roiA, hurdle, 'Scenario A — premium only');
+  document.getElementById('incremental-note-a').innerHTML = isIncremental ? incrementalNote(roiA, dteNew, 'amber') : '';
 
-  if(itm){
-    document.getElementById('card-b').style.display='block';
-    document.getElementById('b-ret').textContent = fmtD(premium+capGain);
+  // Scenario B
+  document.getElementById('metrics-b-grid').style.display = 'grid';
+  if(itm && capGain > 0){
+    document.getElementById('b-ret').textContent = fmtD(premium + capGain);
     document.getElementById('b-mroi').textContent = fmtP(roiB);
-    document.getElementById('b-mroi-sub').textContent = sub;
+    document.getElementById('b-mroi-sub').textContent = denomLabel;
     document.getElementById('b-aroi').textContent = fmtP(annB);
     document.getElementById('b-hurdle').textContent = (roiB>=hurdle?'✓ ':'✗ ') + fmtP(hurdle);
     document.getElementById('b-hurdle-sub').textContent = roiB>=hurdle?'meets target':'below target';
     document.getElementById('verdict-b').innerHTML = verdictHTML(roiB, hurdle, 'Scenario B — with capital gain');
+    document.getElementById('incremental-note-b').innerHTML = isIncremental ? incrementalNote(roiB, dteNew, 'amber') : '';
+    document.getElementById('card-b').style.display = 'block';
+  } else if(mode === 'in' && !strikeUp){
+    // Rolled down — show warning instead of scenario B
+    document.getElementById('metrics-b-grid').style.display = 'none';
+    document.getElementById('verdict-b').innerHTML = `<div class="verdict purple">
+      <div class="verdict-label">Scenario B — assignment risk</div>
+      <div class="verdict-title">Strike rolled down — reduced assignment value</div>
+      <div class="verdict-body">If assigned at new strike $${newStrike} vs old $${oldStrike}, you receive $${(oldStrike-newStrike)*100} less per contract. Confirm premium collected ($${premium}) exceeds this shortfall.</div>
+    </div>`;
+    document.getElementById('incremental-note-b').innerHTML = '';
+    document.getElementById('card-b').style.display = 'block';
   } else {
-    document.getElementById('card-b').style.display='block';
-    document.getElementById('verdict-b').innerHTML = '<div class="verdict amber"><div class="verdict-label">Scenario B — with capital gain</div><div class="verdict-title">Not applicable</div><div class="verdict-body">Stock is OTM on new strike — toggle ITM if stock is above the new strike price.</div></div>';
-    document.getElementById('metrics-b-grid').style.display='none';
+    document.getElementById('metrics-b-grid').style.display = 'none';
+    document.getElementById('verdict-b').innerHTML = `<div class="verdict amber">
+      <div class="verdict-label">Scenario B — capital gain</div>
+      <div class="verdict-title">Not applicable</div>
+      <div class="verdict-body">Stock is OTM on new strike — toggle ITM if stock is above the new strike price.</div>
+    </div>`;
+    document.getElementById('incremental-note-b').innerHTML = '';
+    document.getElementById('card-b').style.display = 'block';
   }
-  document.getElementById('metrics-b-grid').style.display='grid';
 
-  document.getElementById('results').style.display='block';
+  document.getElementById('results').style.display = 'block';
   document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
 }
 </script>
